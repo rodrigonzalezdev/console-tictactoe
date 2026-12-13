@@ -22,3 +22,17 @@ void Board::printBoard() const
 		}
 	}
 }
+
+bool Board::updateCell(const std::size_t row, const std::size_t column, const Cell::State token)
+{
+	if (cells[row][column] != Cell::State::Empty)
+	{
+		std::cout << "Error: Cell is not empty.\n";
+
+		return false;
+	}
+
+	cells[row][column] = token;
+
+	return true;
+}

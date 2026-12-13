@@ -11,6 +11,12 @@ int main()
 
 	board.printBoard();
 
+	std::cout << "\n\n";
+
+	board.updateCell(0, 1, Cell::State::X);
+
+	board.printBoard();
+
 
   return 0;
 }

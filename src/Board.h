@@ -17,7 +17,7 @@ private:
 	} };
 
 public:
-
 	void printBoard() const;
+	bool updateCell(const std::size_t row, const std::size_t column, Cell::State);
 
 };
