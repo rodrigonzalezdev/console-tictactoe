@@ -8,8 +8,6 @@ Result Match::play()
 
 	board.printBoard();
 
-	Result result;
-
 	while (true)
 	{
 		std::size_t row;
@@ -19,9 +17,17 @@ Result Match::play()
 		{
 			std::cout << "Player 1's turn.\n";
 
-			readPlayerInput(row, column);
+			while (true)
+			{
+				readPlayerInput(row, column);
 
-			board.updateCell(row - 1, column - 1, turn);
+				bool isValidCell = board.updateCell(row - 1, column - 1, turn);
+
+				if (isValidCell) break;
+
+				std::cout << "That cell is taken. Please enter a valid cell.\n";
+			}
+			
 
 			turn = Cell::State::O;
 
@@ -31,9 +37,16 @@ Result Match::play()
 		{
 			std::cout << "Player 2's turn.\n";
 
-			readPlayerInput(row, column);
+			while (true)
+			{
+				readPlayerInput(row, column);
 
-			board.updateCell(row - 1, column - 1, turn);
+				bool isValidCell = board.updateCell(row - 1, column - 1, turn);
+
+				if (isValidCell) break;
+
+				std::cout << "That cell is taken. Please enter a valid cell.\n";
+			}
 
 			turn = Cell::State::X;
 
@@ -42,7 +55,7 @@ Result Match::play()
 
 		board.printBoard();
 
-		result = board.checkBoard();
+		Result result = board.checkBoard();
 
 		if (result != Result::Continue) break;
 	}
