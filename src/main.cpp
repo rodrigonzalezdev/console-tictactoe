@@ -1,52 +1,29 @@
 #include "Board.h"
 #include "Input.h"
+#include "Match.h"
 
 #include <iostream>
 
 
 int main()
 {
-	std::cout << "Let's play a game of Tic-tac-toe!\n\n";
+	Match newMatch;
 
-	Board board;
+	Result result = newMatch.play();
 
-	board.printBoard();
-
-	bool playerOneTurn = true;
-
-	while (true)
+	switch (result)
 	{
-		std::size_t row;
-		std::size_t column;
-
-		if (playerOneTurn)
-		{
-			std::cout << "Player 1's turn.\n";
-
-			readPlayerInput(row, column);
-
-			board.updateCell(row - 1, column - 1, Cell::State::X);
-
-			playerOneTurn = false;
-
-			std::cout << "\n\n";
-		} 
-		else
-		{
-			std::cout << "Player 2's turn.\n";
-
-			readPlayerInput(row, column);
-
-			board.updateCell(row - 1, column - 1, Cell::State::O);
-
-			playerOneTurn = true;
-
-			std::cout << "\n\n";
-		}
-
-		board.printBoard();
-
-		if (board.checkBoard() != Result::Continue) break;
+	case Result::PlayerOneWins:
+		std::cout << "Player 1 wins, GG!\n";
+		break;
+	case Result::PlayerTwoWins:
+		std::cout << "Player 2 wins, GG!\n";
+		break;
+	case Result::Draw:
+		std::cout << "The game ended in a draw!\n";
+		break;
+	default:
+		break;
 	}
 
 
