@@ -8,6 +8,8 @@ Result Match::play()
 
 	board.printBoard();
 
+	Result result;
+
 	while (true)
 	{
 		std::size_t row;
@@ -55,7 +57,7 @@ Result Match::play()
 
 		board.printBoard();
 
-		Result result = board.checkBoard();
+		result = board.checkBoard();
 
 		if (result != Result::Continue) break;
 	}
