@@ -1,4 +1,5 @@
 #include "Board.h"
+#include "Input.h"
 
 #include <iostream>
 
@@ -20,8 +21,9 @@ int main()
 
 		if (playerOneTurn)
 		{
-			std::cout << "Player 1's turn. Please enter a cell (row column): ";
-			std::cin >> row >> column;
+			std::cout << "Player 1's turn.\n";
+
+			readPlayerInput(row, column);
 
 			board.updateCell(row - 1, column - 1, Cell::State::X);
 
@@ -31,8 +33,9 @@ int main()
 		} 
 		else
 		{
-			std::cout << "Player 1's turn. Please enter a cell (row column): ";
-			std::cin >> row >> column;
+			std::cout << "Player 2's turn.\n";
+
+			readPlayerInput(row, column);
 
 			board.updateCell(row - 1, column - 1, Cell::State::O);
 
@@ -42,6 +45,8 @@ int main()
 		}
 
 		board.printBoard();
+
+		if (board.checkBoard() != Result::Continue) break;
 	}
 
 

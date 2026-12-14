@@ -119,4 +119,5 @@ Result Board::checkBoard() const
 
 		return Result::Draw;
 	}
+}
 	
