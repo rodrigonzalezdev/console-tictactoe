@@ -80,7 +80,7 @@ Result Board::checkBoard() const
 			cells[row][2] == Cell::State::X)
 		{
 			return Result::PlayerOneWins;
-
+		}
 
 			if (cells[row][0] == Cell::State::O &&
 				cells[row][1] == Cell::State::O &&
@@ -88,36 +88,35 @@ Result Board::checkBoard() const
 			{
 				return Result::PlayerTwoWins;
 			}
-		}
-
-		// Columns
-		for (std::size_t column = 0; column < cells[0].size(); column++)
-		{
-			if (cells[0][column] == Cell::State::X &&
-				cells[1][column] == Cell::State::X &&
-				cells[2][column] == Cell::State::X)
-			{
-				return Result::PlayerOneWins;
-			}
-
-			if (cells[0][column] == Cell::State::O &&
-				cells[1][column] == Cell::State::O &&
-				cells[2][column] == Cell::State::O)
-			{
-				return Result::PlayerTwoWins;
-			}
-		}
-
-		// Check if draw or game continues 
-		for (std::size_t row = 0; row < cells.size(); row++)
-		{
-			if (bool emptyCells = std::ranges::find(cells[row], Cell::State::Empty) != cells[row].end())
-			{
-				return Result::Continue;
-			}
-		}
-
-		return Result::Draw;
 	}
+
+	// Columns
+	for (std::size_t column = 0; column < cells[0].size(); column++)
+	{
+		if (cells[0][column] == Cell::State::X &&
+			cells[1][column] == Cell::State::X &&
+			cells[2][column] == Cell::State::X)
+		{
+			return Result::PlayerOneWins;
+		}
+
+		if (cells[0][column] == Cell::State::O &&
+			cells[1][column] == Cell::State::O &&
+			cells[2][column] == Cell::State::O)
+		{
+			return Result::PlayerTwoWins;
+		}
+	}
+
+	// Check if draw or game continues 
+	for (std::size_t row = 0; row < cells.size(); row++)
+	{
+		if (bool emptyCells = std::ranges::find(cells[row], Cell::State::Empty) != cells[row].end())
+		{
+			return Result::Continue;
+		}
+	}
+
+	return Result::Draw;
 }
 	
