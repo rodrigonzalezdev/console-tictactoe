@@ -11,11 +11,38 @@ int main()
 
 	board.printBoard();
 
-	std::cout << "\n\n";
+	bool playerOneTurn = true;
 
-	board.updateCell(0, 1, Cell::State::X);
+	while (true)
+	{
+		std::size_t row;
+		std::size_t column;
 
-	board.printBoard();
+		if (playerOneTurn)
+		{
+			std::cout << "Player 1's turn. Please enter a cell (row column): ";
+			std::cin >> row >> column;
+
+			board.updateCell(row - 1, column - 1, Cell::State::X);
+
+			playerOneTurn = false;
+
+			std::cout << "\n\n";
+		} 
+		else
+		{
+			std::cout << "Player 1's turn. Please enter a cell (row column): ";
+			std::cin >> row >> column;
+
+			board.updateCell(row - 1, column - 1, Cell::State::O);
+
+			playerOneTurn = true;
+
+			std::cout << "\n\n";
+		}
+
+		board.printBoard();
+	}
 
 
   return 0;
