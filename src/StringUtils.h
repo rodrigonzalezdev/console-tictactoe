@@ -3,7 +3,7 @@
 #include <string>
 #include <cctype>
 
-std::string trim(const std::string& text)
+inline std::string trim(const std::string& text)
 {
 	const std::string whitespace = " \t\r\n";
 
@@ -18,7 +18,7 @@ std::string trim(const std::string& text)
 	return text.substr(first, length);
 }
 
-void toUpper(std::string& text)
+inline void toUpper(std::string& text)
 {
 	for (char& c : text)
 	{

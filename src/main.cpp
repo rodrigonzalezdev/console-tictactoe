@@ -7,7 +7,6 @@
 
 int main()
 {
-
 	do
 	{
 		Match newMatch;
