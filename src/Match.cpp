@@ -13,45 +13,22 @@ Result Match::play()
 		std::size_t row;
 		std::size_t column;
 
-		if (turn == Cell::State::X)
+		std::cout << (turn == Cell::State::X ? "Player 1's turn.\n" : "Player 2's turn.\n");
+		
+		while (true)
 		{
-			std::cout << "Player 1's turn.\n";
+			readPlayerInput(row, column);
 
-			while (true)
-			{
-				readPlayerInput(row, column);
+			bool isValidCell = board.updateCell(row - 1, column - 1, turn);
 
-				bool isValidCell = board.updateCell(row - 1, column - 1, turn);
+			if (isValidCell) break;
 
-				if (isValidCell) break;
-
-				std::cout << "That cell is taken. Please enter a valid cell.\n";
-			}
-			
-
-			turn = Cell::State::O;
-
-			std::cout << "\n\n";
+			std::cout << "That cell is taken. Please enter a valid cell.\n";
 		}
-		else
-		{
-			std::cout << "Player 2's turn.\n";
 
-			while (true)
-			{
-				readPlayerInput(row, column);
+		turn = turn == Cell::State::X ? Cell::State::O : Cell::State::X;
 
-				bool isValidCell = board.updateCell(row - 1, column - 1, turn);
-
-				if (isValidCell) break;
-
-				std::cout << "That cell is taken. Please enter a valid cell.\n";
-			}
-
-			turn = Cell::State::X;
-
-			std::cout << "\n\n";
-		}
+		std::cout << "\n\n";
 
 		board.printBoard();
 
