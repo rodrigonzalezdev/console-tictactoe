@@ -42,4 +42,4 @@ On Windows you can also open the folder in Visual Studio and run it from there!
 ## Limitations and what I may add next
 
 - It'd be cool to implement an AI using the Minimax algorithm to have a single player mode. I might buid a "real" version of the game in the future where I also add this.
-- It'd also be nice to lear the screen each turn, so the board always stays in the same place. Might do this next!
+- It'd also be nice to lear the screen each turn, so the board always stays in the same place.
