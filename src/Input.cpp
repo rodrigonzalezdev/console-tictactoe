@@ -32,6 +32,8 @@ void readPlayerInput(std::size_t& row, std::size_t& column)
 			continue;
 		}
 
+		clearInput();
+
 		break;
 	}
 }
